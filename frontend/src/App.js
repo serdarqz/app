@@ -97,6 +97,52 @@ function App() {
     }
   };
 
+  const sendSuggestion = async (message) => {
+    // Eğer konuşma yoksa yeni bir tane oluştur
+    let convId = currentConversation?.id;
+    if (!convId) {
+      const response = await axios.post(`${API}/conversations`, {
+        title: message.slice(0, 50)
+      });
+      convId = response.data.id;
+      setCurrentConversation(response.data);
+      await loadConversations();
+    }
+
+    const userMsg = {
+      id: Date.now().toString(),
+      role: "user",
+      content: message,
+      timestamp: new Date().toISOString()
+    };
+
+    setMessages(prev => [...prev, userMsg]);
+    setIsLoading(true);
+
+    try {
+      const response = await axios.post(
+        `${API}/conversations/${convId}/messages`,
+        { content: message }
+      );
+
+      setMessages(prev => [
+        ...prev.slice(0, -1),
+        response.data.user_message,
+        response.data.ai_message
+      ]);
+    } catch (error) {
+      console.error("Mesaj gönderilemedi:", error);
+      setMessages(prev => [...prev, {
+        id: Date.now().toString(),
+        role: "assistant",
+        content: "Üzgünüm, bir hata oluştu. Lütfen tekrar deneyin.",
+        timestamp: new Date().toISOString()
+      }]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const sendMessage = async (e) => {
     e.preventDefault();
     if (!inputMessage.trim() || isLoading) return;
