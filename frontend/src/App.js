@@ -350,54 +350,29 @@ function App() {
               <div className="suggestions">
                 <button 
                   className="suggestion-btn" 
-                  onClick={async () => {
-                    const message = "Merhaba! Bana kendini tanıt.";
-                    setInputMessage(message);
-                    // Auto send after a short delay
-                    setTimeout(() => {
-                      const form = document.querySelector('[data-testid="message-form"]');
-                      if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                    }, 100);
-                  }}
+                  onClick={() => sendSuggestion("Merhaba! Bana kendini tanıt.")}
+                  data-testid="suggestion-hello"
                 >
                   👋 Merhaba de
                 </button>
                 <button 
                   className="suggestion-btn" 
-                  onClick={async () => {
-                    const message = "Python ile bir web scraper nasıl yazılır?";
-                    setInputMessage(message);
-                    setTimeout(() => {
-                      const form = document.querySelector('[data-testid="message-form"]');
-                      if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                    }, 100);
-                  }}
+                  onClick={() => sendSuggestion("Python ile bir web scraper nasıl yazılır?")}
+                  data-testid="suggestion-code"
                 >
                   💻 Kod yardımı
                 </button>
                 <button 
                   className="suggestion-btn" 
-                  onClick={async () => {
-                    const message = "Günümüzdeki yapay zeka gelişmeleri neler?";
-                    setInputMessage(message);
-                    setTimeout(() => {
-                      const form = document.querySelector('[data-testid="message-form"]');
-                      if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                    }, 100);
-                  }}
+                  onClick={() => sendSuggestion("Günümüzdeki yapay zeka gelişmeleri neler?")}
+                  data-testid="suggestion-ai"
                 >
                   🤖 Yapay zeka
                 </button>
                 <button 
                   className="suggestion-btn" 
-                  onClick={async () => {
-                    const message = "Bana ilginç bir bilgi anlat.";
-                    setInputMessage(message);
-                    setTimeout(() => {
-                      const form = document.querySelector('[data-testid="message-form"]');
-                      if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                    }, 100);
-                  }}
+                  onClick={() => sendSuggestion("Bana ilginç bir bilgi anlat.")}
+                  data-testid="suggestion-fact"
                 >
                   💡 İlginç bilgi
                 </button>
